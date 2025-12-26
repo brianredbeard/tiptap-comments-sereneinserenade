@@ -1,30 +1,56 @@
-# Tiptap Comment Extension:
+# Tiptap Comment Extension (TipTap v3 Fork)
+
+> **Note:** This is a fork of [@sereneinserenade/tiptap-comment-extension](https://github.com/sereneinserenade/tiptap-comment-extension) updated for **TipTap v3** compatibility.
+>
+> This fork is available on the `v3-extension` branch at [brianredbeard/tiptap-comments-sereneinserenade](https://github.com/brianredbeard/tiptap-comments-sereneinserenade/tree/v3-extension).
 
 <p align="center">
   <img src="assets/logo.svg" width="200"/>
-  
-  ![GitHub Sponsors](https://img.shields.io/github/sponsors/sereneinserenade?color=%23bf3989&label=Sponsor%20Me&style=for-the-badge)
-  ![GitHub Repo stars](https://img.shields.io/github/stars/sereneinserenade/tiptap-comment-extension?label=Star%20the%20Repo&style=for-the-badge)
-  DM Me on Discord - sereneinserenade#4869
 </p>
 
 [Tiptap Extension](https://tiptap.dev/guide/custom-extensions) for having Google-Docs like pro-commenting in Tiptap.
 
-A ⭐️ to the repo if you 👍 / ❤️ what I'm doing would be much appreciated. If you're using this extension and making money from it, it'd be very kind of you to **[❤️ Sponsor me](https://github.com/sponsors/sereneinserenade)**. If you're looking for a **dev to work you on your project's Rich Text Editor** with or as **a frontend developer**, [DM me on Discord/Twitter/LinkedIn](https://github.com/sereneinserenade)👨‍💻🤩.
+## TipTap v3 Changes
 
-I've made a bunch of extensions for Tiptap 2, some of them are **Resiable Images And Videos**, **Search and Replace**, **LanguageTool integration** with tiptap. You can check it our here <https://github.com/sereneinserenade#a-glance-of-my-projects>.
+This fork includes:
+- Updated to TipTap v3 (`@tiptap/core@^3.0.0`, `@tiptap/pm@^3.0.0`)
+- Replaced Rollup with tsup for modern builds
+- Modernized TypeScript configuration
+- Fixed `setComment` command missing return statement
+- Fixed `onCommentActivated` type to accept `string | null`
 
-## Demo:
+## Demo
 
 Try live demo: https://sereneinserenade.github.io/tiptap-comment-extension/
 
 https://github.com/sereneinserenade/tiptap-comment-extension/assets/45892659/5d66b6b7-7de0-4cc4-bfe4-0ec00d34aa4a
 
-## How to use
+## Installation
+
+Install directly from the git repository:
 
 ```bash
-npm i @sereneinserenade/tiptap-comment-extension
+# npm
+npm install github:brianredbeard/tiptap-comments-sereneinserenade#v3-extension
+
+# yarn
+yarn add github:brianredbeard/tiptap-comments-sereneinserenade#v3-extension
+
+# pnpm
+pnpm add github:brianredbeard/tiptap-comments-sereneinserenade#v3-extension
 ```
+
+Or add to your `package.json` directly:
+
+```json
+{
+  "dependencies": {
+    "@sereneinserenade/tiptap-comment-extension": "github:brianredbeard/tiptap-comments-sereneinserenade#v3-extension"
+  }
+}
+```
+
+## How to use
 
 ```ts
 import StarterKit from "@tiptap/starter-kit";
@@ -36,11 +62,11 @@ import { CommentExtension } from "@sereneinserenade/tiptap-comment-extension";
 
 const extensions = [
   StarterKit,
-  Comment.configure({
+  CommentExtension.configure({
     HTMLAttributes: {
       class: "my-comment",
     },
-    onCommentActivated: (commentId) => {
+    onCommentActivated: (commentId: string | null) => {
       setActiveCommentId(commentId);
 
       if (commentId) setTimeout(() => focusCommentWithActiveId(commentId));
@@ -51,16 +77,17 @@ const extensions = [
 
 For more details, look at [react demo.](https://github.com/sereneinserenade/tiptap-comment-extension/blob/main/demos/react/src/components/Tiptap.tsx#L77-L91)
 
-## API:
+## API
 
-### Comment.configure
+### CommentExtension.configure
 
 ```ts
-Comment.configure({
+CommentExtension.configure({
   HTMLAttributes: {
     class: "my-comment",
   },
-  onCommentActivated: (commentId) => {
+  // commentId is string | null - null when no comment is selected
+  onCommentActivated: (commentId: string | null) => {
     setActiveCommentId(commentId);
 
     if (commentId) setTimeout(() => focusCommentWithActiveId(commentId));
