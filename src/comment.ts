@@ -23,7 +23,7 @@ export interface MarkWithRange {
 
 export interface CommentOptions {
   HTMLAttributes: Record<string, any>;
-  onCommentActivated: (commentId: string) => void;
+  onCommentActivated: (commentId: string | null) => void;
 }
 
 export interface CommentStorage {
